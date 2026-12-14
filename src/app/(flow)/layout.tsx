@@ -1,0 +1,14 @@
+import { Suspense } from "react";
+import { LogoMark } from "@/components/shell/logo";
+
+export default function FlowLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="relative mx-auto flex min-h-dvh w-full max-w-lg flex-col px-5 py-10">
+      <div className="mb-8 flex items-center gap-3">
+        <LogoMark className="size-11" />
+        <span className="text-xl font-semibold tracking-[-0.03em]">Vantage</span>
+      </div>
+      <Suspense>{children}</Suspense>
+    </main>
+  );
+}

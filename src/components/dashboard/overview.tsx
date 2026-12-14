@@ -25,7 +25,7 @@ export type DashboardMetrics = {
 export function DashboardOverview({ metrics, connected }: { metrics: DashboardMetrics; connected: boolean }) {
   const [period, setPeriod] = useState<Period>("month");
   const p = PERIOD_LABEL[period];
-  const reason = connected ? "Nog geen gegevens in deze periode" : "WooCommerce nog niet gekoppeld";
+  const reason = connected ? "Gegevens volgen na de eerste synchronisatie" : "WooCommerce nog niet gekoppeld";
   const periodText = `${p.current} · ${p.compare}`;
 
   return (
@@ -71,9 +71,9 @@ function ChartCard({ title, subtitle, href, data, connected, icon, format }: {
         <EmptyState
           compact
           icon={icon}
-          title={connected ? "Nog geen verkopen" : "Nog geen gegevens"}
+          title={connected ? "Wacht op eerste synchronisatie" : "Nog geen gegevens"}
           description={connected
-            ? "Zodra er een bestelling binnenkomt, verschijnt die hier automatisch."
+            ? "WooCommerce is verbonden. Het ophalen van je bestellingen wordt gebouwd in fase 5."
             : "Koppel WooCommerce om je verkopen over tijd te zien."}
           action={connected ? undefined : { label: "WooCommerce koppelen", href: "/settings" }}
         />

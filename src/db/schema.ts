@@ -50,3 +50,32 @@ export const verification = pgTable("verification", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
+
+// Fase 3: webshopgegevens (CLAUDE.md §5, stap 2). store_id overal = ruimte voor meerdere shops later.
+export const store = pgTable("store", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  url: text("url").notNull(),
+  platform: text("platform").notNull().default("woocommerce"),
+  email: text("email").notNull(),
+  currency: text("currency").notNull().default("EUR"),
+  country: text("country").notNull().default("NL"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Fase 4: WooCommerce-koppeling. Sleutels staan alleen versleuteld (AES-256-GCM) in de database.
+export const wooConnection = pgTable("woo_connection", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull().unique().references(() => store.id, { onDelete: "cascade" }),
+  consumerKeyEnc: text("consumer_key_enc").notNull(),
+  consumerSecretEnc: text("consumer_secret_enc").notNull(),
+  keyHint: text("key_hint").notNull(), // laatste 4 tekens, om te herkennen welke sleutel het is
+  status: text("status").notNull().default("untested"), // connected | error | untested
+  access: text("access").notNull().default("{}"), // JSON: welke gegevens leesbaar zijn
+  lastTestedAt: timestamp("last_tested_at"),
+  lastError: text("last_error"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});

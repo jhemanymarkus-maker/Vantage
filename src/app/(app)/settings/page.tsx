@@ -1,55 +1,41 @@
 import type { Metadata } from "next";
-import { Store, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { getWooCommerceConnection } from "@/lib/connections";
+import { WooCard } from "@/components/store/woo-card";
+import { StoreForm } from "@/components/store/store-form";
 import { requireSession } from "@/lib/auth/session";
+import { getStoreForUser, getWooForStore } from "@/lib/store/queries";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
   const { user } = await requireSession();
-  const woo = await getWooCommerceConnection();
-  const connected = woo.state === "connected";
+  const store = (await getStoreForUser(user.id))!;
+  const woo = await getWooForStore(store.id);
   return (
     <>
       <PageHeader title="Settings" description="Profiel, webshopgegevens en koppelingen." />
 
       <h2 className="mb-3 text-sm font-medium text-muted">Koppelingen</h2>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-        <Card title="WooCommerce" subtitle="Bestellingen, producten en klanten"
-          action={<Badge tone={connected ? "positive" : woo.state === "error" ? "negative" : "warning"} dot>
-            {connected ? "Verbonden" : woo.state === "error" ? "Fout" : "Niet verbonden"}</Badge>}>
-          <dl className="space-y-2 text-[13px]">
-            <Row k="Laatste synchronisatie" v={woo.lastSync ? woo.lastSync.toLocaleString("nl-NL") : "Nog nooit"} />
-            <Row k="Rechten" v="Alleen lezen (voorstel)" />
-            <Row k="Ontbreekt" v={connected ? "Niets" : "Consumer Key en Consumer Secret"} />
-          </dl>
-          <Button variant="primary" className="mt-5 w-full sm:w-auto" unavailableReason="Het koppelformulier wordt gebouwd in fase 4">
-            WooCommerce koppelen
-          </Button>
-        </Card>
-
+        <WooCard
+          storeUrl={store.url}
+          conn={woo ? { status: woo.status, keyHint: woo.keyHint, access: JSON.parse(woo.access), lastTestedAt: woo.lastTestedAt?.toISOString() ?? null, lastError: woo.lastError } : null}
+        />
         <Card title="Andere koppelingen" subtitle="Buiten de huidige scope">
           <ul className="space-y-3 text-[13px]">
             {["WordPress", "Tracking / vervoerder", "E-mailprovider", "AliExpress"].map((n) => (
-              <li key={n} className="flex items-center justify-between">
-                <span className="text-muted">{n}</span>
-                <Badge>Niet nodig</Badge>
-              </li>
+              <li key={n} className="flex items-center justify-between"><span className="text-muted">{n}</span><Badge>Niet nodig</Badge></li>
             ))}
           </ul>
-          <p className="mt-4 text-xs leading-relaxed text-faint">
-            Afgesproken: alleen koppelingen die nodig zijn om verkopen te volgen. Deze kunnen later worden toegevoegd.
-          </p>
+          <p className="mt-4 text-xs leading-relaxed text-faint">Afgesproken: alleen koppelingen die nodig zijn om verkopen te volgen. Deze kunnen later worden toegevoegd.</p>
         </Card>
       </div>
 
       <h2 className="mb-3 mt-8 text-sm font-medium text-muted">Account</h2>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-        <Card title="Persoonlijk profiel" subtitle="Naam, e-mail, tijdzone en taal" action={<UserRound className="size-4 text-faint" />}>
+        <Card title="Persoonlijk profiel" subtitle="Naam, e-mail, tijdzone en taal">
           <dl className="space-y-2 text-[13px]">
             <Row k="Naam" v={`${user.firstName} ${user.lastName}`} />
             <Row k="E-mailadres" v={user.email} />
@@ -57,8 +43,8 @@ export default async function SettingsPage() {
             <Row k="Taal" v="Nederlands" />
           </dl>
         </Card>
-        <Card title="Webshopgegevens" subtitle="Naam, URL, valuta en land" action={<Store className="size-4 text-faint" />}>
-          <p className="text-sm text-muted">Wordt gebouwd in fase 3 (onboarding).</p>
+        <Card title="Webshopgegevens" subtitle="Naam, URL, valuta en land">
+          <StoreForm defaults={{ name: store.name, url: store.url, email: store.email, currency: store.currency, country: store.country }} submitLabel="Opslaan" />
         </Card>
       </div>
     </>
@@ -68,8 +54,7 @@ export default async function SettingsPage() {
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <dt className="text-faint">{k}</dt>
-      <dd className="text-right text-text">{v}</dd>
+      <dt className="text-faint">{k}</dt><dd className="text-right text-text">{v}</dd>
     </div>
   );
 }
