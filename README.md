@@ -1,4 +1,4 @@
-# Vantage
+# Orbit
 
 Controlecentrum voor de WooCommerce-webshop (babiesflow.store). Zie `CLAUDE.md` voor de functionele blauwdruk.
 

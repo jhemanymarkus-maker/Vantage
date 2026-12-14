@@ -6,8 +6,8 @@ import { Segmented } from "@/components/ui/segmented";
 import { StatCard } from "@/components/ui/stat-card";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { VantageBarChart } from "@/components/charts/bar-chart";
-import { VantageAreaChart } from "@/components/charts/area-chart";
+import { OrbitBarChart } from "@/components/charts/bar-chart";
+import { OrbitAreaChart } from "@/components/charts/area-chart";
 import { PERIOD_LABEL, PERIOD_OPTIONS, type Period } from "@/lib/periods";
 import type { DashboardData, Point } from "@/lib/dashboard";
 
@@ -61,7 +61,7 @@ function ChartCard({ title, subtitle, href, data, live, icon, format, area }: {
 }) {
   return (
     <Card title={title} subtitle={subtitle} href={href}>
-      {data ? (area ? <VantageAreaChart data={cumulative(data)} format={format} /> : <VantageBarChart data={data} format={format} />) : (
+      {data ? (area ? <OrbitAreaChart data={cumulative(data)} format={format} /> : <OrbitBarChart data={data} format={format} />) : (
         <EmptyState compact icon={icon}
           title={live ? "Nog geen verkopen in deze periode" : "Nog geen gegevens"}
           description={live ? "Zodra er een bestelling binnenkomt en je synchroniseert, verschijnt die hier." : "Koppel WooCommerce en start de eerste synchronisatie om je verkopen te zien."}

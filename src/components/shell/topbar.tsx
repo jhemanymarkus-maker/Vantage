@@ -11,7 +11,7 @@ export function Topbar() {
     <div className="sticky top-0 z-40 -mx-4 mb-5 flex items-center justify-between border-b border-white/[0.06] bg-[#111116]/70 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] backdrop-blur-xl sm:-mx-6 sm:px-6 md:static md:mx-0 md:mb-6 md:justify-end md:border-0 md:bg-transparent md:px-0 md:pb-0 md:pt-0 md:backdrop-blur-none">
       <div className="flex items-center gap-2.5 md:hidden">
         <LogoMark className="size-8" />
-        <span className="text-[15px] font-semibold tracking-[-0.02em]">Vantage</span>
+        <span className="text-[15px] font-semibold tracking-[-0.02em]">Orbit</span>
       </div>
       <div className="flex items-center gap-2">
         <span className="btn-glass hidden rounded-full px-3 py-2 text-[11px] text-faint lg:inline">

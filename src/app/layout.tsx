@@ -10,10 +10,10 @@ import "./globals.css";
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Vantage", template: "%s · Vantage" },
+  title: { default: "Orbit", template: "%s · Orbit" },
   description: "Controlecentrum voor je WooCommerce-webshop",
-  applicationName: "Vantage",
-  appleWebApp: { capable: true, title: "Vantage", statusBarStyle: "black-translucent" },
+  applicationName: "Orbit",
+  appleWebApp: { capable: true, title: "Orbit", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
 };
 

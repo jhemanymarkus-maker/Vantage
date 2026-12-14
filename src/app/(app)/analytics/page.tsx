@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SyncButton } from "@/components/store/sync-button";
 import { RevenueCard } from "@/components/analytics/revenue-card";
-import { VantageBarChart } from "@/components/charts/bar-chart";
+import { OrbitBarChart } from "@/components/charts/bar-chart";
 import { Donut } from "@/components/charts/donut";
 import { getWooCommerceConnection } from "@/lib/connections";
 import { requireSession } from "@/lib/auth/session";
@@ -102,7 +102,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
             </Card>
             <Card title="Verkoop per weekdag" subtitle={`Verkochte stuks · laatste ${range.label}`} className="lg:col-span-2">
               {a.weekdays.every((w) => w.items === 0) ? <EmptyState compact icon={CalendarDays} title="Nog geen verkopen" description="Hier zie je straks op welke dagen het meest verkocht wordt." />
-                : <VantageBarChart data={a.weekdays.map((w) => ({ label: w.label, value: w.items }))} height={240} />}
+                : <OrbitBarChart data={a.weekdays.map((w) => ({ label: w.label, value: w.items }))} height={240} />}
             </Card>
           </div>
 
@@ -112,7 +112,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
                 <span className="btn-glass grid size-10 shrink-0 place-items-center rounded-xl"><Eye className="size-[18px] text-muted" /></span>
                 <p className="text-sm leading-relaxed text-muted">
                   Bezoekersaantallen, winkelwagenacties en conversieratio worden niet getoond: daar is een betrouwbare analyticskoppeling voor nodig
-                  (bijvoorbeeld Google Analytics), en die is er niet. Vantage rekent geen conversie uit op basis van schattingen.
+                  (bijvoorbeeld Google Analytics), en die is er niet. Orbit rekent geen conversie uit op basis van schattingen.
                 </p>
               </div>
             </Card>

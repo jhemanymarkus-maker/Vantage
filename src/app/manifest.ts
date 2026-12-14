@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
-// Maakt "Toevoegen aan beginscherm" mogelijk: de app opent zonder browserbalk en met het Vantage-icoon.
+// Maakt "Toevoegen aan beginscherm" mogelijk: de app opent zonder browserbalk en met het Orbit-icoon.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vantage",
-    short_name: "Vantage",
+    name: "Orbit",
+    short_name: "Orbit",
     description: "Controlecentrum voor je WooCommerce-webshop",
     lang: "nl",
     start_url: "/",

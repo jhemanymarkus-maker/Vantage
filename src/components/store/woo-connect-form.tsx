@@ -16,7 +16,7 @@ export function WooConnectForm({ storeUrl, onDone, label = "Verbinden en testen"
     <div className="space-y-5">
       <ol className="space-y-2 rounded-2xl bg-surface-2 p-4 text-[13px] leading-relaxed text-muted">
         <li><b className="text-text">1.</b> Ga in je WordPress-beheer naar <b className="text-text">WooCommerce → Instellingen → Geavanceerd → REST API</b>.</li>
-        <li><b className="text-text">2.</b> Klik op <b className="text-text">Sleutel toevoegen</b>. Beschrijving: <i>Vantage</i>.</li>
+        <li><b className="text-text">2.</b> Klik op <b className="text-text">Sleutel toevoegen</b>. Beschrijving: <i>Orbit</i>.</li>
         <li><b className="text-text">3.</b> Machtigingen: kies <b className="text-text">Lezen</b>. Dat is genoeg om je verkopen te volgen.</li>
         <li><b className="text-text">4.</b> Klik op <b className="text-text">Sleutel genereren</b> en plak de twee sleutels hieronder. Je ziet ze maar één keer.</li>
       </ol>

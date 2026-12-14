@@ -22,14 +22,14 @@ export function Onboarding({ firstName, store }: { firstName: string; store: Sto
         <>
           <p className="text-sm text-faint">Stap 1 van 2</p>
           <h1 className="mt-1 text-[28px] font-semibold tracking-[-0.03em]">Hoi {firstName}, vertel over je webshop</h1>
-          <p className="mb-7 mt-1.5 text-sm text-muted">Deze gegevens gebruikt Vantage om je webshop te herkennen.</p>
+          <p className="mb-7 mt-1.5 text-sm text-muted">Deze gegevens gebruikt Orbit om je webshop te herkennen.</p>
           <StoreForm defaults={store ?? undefined} submitLabel="Doorgaan" onDone={(u) => { setUrl(u); setStep(2); }} />
         </>
       ) : (
         <>
           <p className="text-sm text-faint">Stap 2 van 2</p>
           <h1 className="mt-1 text-[28px] font-semibold tracking-[-0.03em]">Koppel WooCommerce</h1>
-          <p className="mb-7 mt-1.5 text-sm text-muted">Zo kan Vantage je bestellingen en verkochte producten lezen. Er wordt niets in je webshop gewijzigd.</p>
+          <p className="mb-7 mt-1.5 text-sm text-muted">Zo kan Orbit je bestellingen en verkochte producten lezen. Er wordt niets in je webshop gewijzigd.</p>
           <WooConnectForm storeUrl={url} onDone={go} />
           <button onClick={() => setStep(1)} className="mt-5 w-full text-center text-sm text-muted underline underline-offset-4">Webshopgegevens aanpassen</button>
           <button onClick={go} className="btn-outline mt-4 h-11 w-full rounded-full text-sm font-medium">Later koppelen, eerst naar het dashboard</button>

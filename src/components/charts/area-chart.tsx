@@ -5,7 +5,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 export type AreaPoint = { label: string; value: number };
 
 /** Vlakgrafiek met paars verloop, zoals in het voorbeeld: vloeiende lijn, stippellijn bij hover. */
-export function VantageAreaChart({ data, format = (v) => String(v), height = 220 }: {
+export function OrbitAreaChart({ data, format = (v) => String(v), height = 220 }: {
   data: AreaPoint[]; format?: (v: number) => string; height?: number;
 }) {
   return (

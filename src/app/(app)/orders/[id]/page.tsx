@@ -51,7 +51,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
             <dl className="space-y-2 text-[13px]">
               <Row k="Betaalmethode" v={o.paymentMethod ?? "—"} /><Row k="WooCommerce-status" v={st.label} />
             </dl>
-            <p className="mt-4 text-xs leading-relaxed text-faint">Vantage leest alleen mee. Statuswijzigingen doe je in WooCommerce zelf.</p>
+            <p className="mt-4 text-xs leading-relaxed text-faint">Orbit leest alleen mee. Statuswijzigingen doe je in WooCommerce zelf.</p>
           </Card>
         </div>
       </div>

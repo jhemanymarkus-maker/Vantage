@@ -14,7 +14,7 @@ export function Sidebar({ storeName }: { storeName: string }) {
       <Link href="/" className="mb-8 flex items-center gap-3 px-1.5 xl:px-2">
         <LogoMark />
         <div className="hidden leading-tight xl:block">
-          <p className="text-[15px] font-semibold tracking-[-0.02em]">Vantage</p>
+          <p className="text-[15px] font-semibold tracking-[-0.02em]">Orbit</p>
           <p className="text-[11px] text-faint">{storeName}</p>
         </div>
       </Link>

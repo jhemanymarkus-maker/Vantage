@@ -124,7 +124,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           </>
         )}
       </div>
-      <p className="mt-3 text-xs text-faint">Bron: WooCommerce. De status is die van WooCommerce zelf; Vantage wijzigt niets in je webshop.</p>
+      <p className="mt-3 text-xs text-faint">Bron: WooCommerce. De status is die van WooCommerce zelf; Orbit wijzigt niets in je webshop.</p>
     </>
   );
 }

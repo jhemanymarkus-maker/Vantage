@@ -5,10 +5,10 @@ import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, Cartes
 export type BarPoint = { label: string; value: number };
 
 /**
- * Staafgrafiek in Vantage-stijl: gedempte staven, de hoogste in accentblauw.
+ * Staafgrafiek in Orbit-stijl: gedempte staven, de hoogste in accentblauw.
  * Wordt alleen gerenderd met echte data; zonder data toont de kaart een lege staat.
  */
-export function VantageBarChart({ data, format = (v) => String(v), height = 220 }: {
+export function OrbitBarChart({ data, format = (v) => String(v), height = 220 }: {
   data: BarPoint[]; format?: (v: number) => string; height?: number;
 }) {
   const max = Math.max(...data.map((d) => d.value));

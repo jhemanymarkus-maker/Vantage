@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <Orbit className="pointer-events-none absolute left-1/2 top-4 -z-10 w-[26rem] max-w-none -translate-x-1/2 opacity-40" />
       <div className="mb-8 flex items-center gap-3">
         <LogoMark className="size-11" />
-        <span className="text-xl font-semibold tracking-[-0.03em]">Vantage</span>
+        <span className="text-xl font-semibold tracking-[-0.03em]">Orbit</span>
       </div>
       <div className="glass rise rounded-[28px] p-6 sm:p-8"><Suspense>{children}</Suspense></div>
     </main>

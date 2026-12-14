@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Vantage design tokens — bron: CLAUDE.md §3 */
+/* Orbit design tokens — bron: CLAUDE.md §3 */
 @theme {
   --color-bg: #111116;
   --color-surface: #1d1d25;

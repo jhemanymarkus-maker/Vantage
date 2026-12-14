@@ -1,4 +1,4 @@
-# CLAUDE.md — E-commerce Dashboard App ("Vantage")
+# CLAUDE.md — E-commerce Dashboard App ("Orbit", voorheen "Vantage")
 
 > **Scope-wijziging door de eigenaar (14-12-2026) — gaat vóór alles hieronder:**
 > - **AliExpress vervalt volledig.** Geen leveranciersintegratie, geen AliExpress-API,

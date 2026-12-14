@@ -39,7 +39,7 @@ export default async function FinancialsPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title="Financials" description="Omzet, kosten, marge en winst. Je kosten vul je één keer in; daarna rekent Vantage elke bestelling automatisch door." />
+      <PageHeader title="Financials" description="Omzet, kosten, marge en winst. Je kosten vul je één keer in; daarna rekent Orbit elke bestelling automatisch door." />
       <ConnectionNotice connection={woo} />
 
       <nav aria-label="Periode" className="mb-5 flex gap-2 overflow-x-auto pb-1">

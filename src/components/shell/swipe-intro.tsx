@@ -89,9 +89,9 @@ export function SwipeIntro() {
           <span aria-hidden className="absolute size-36 rounded-full bg-[radial-gradient(closest-side,#8b5cf666,transparent)] blur-xl" />
           <LogoMark className="relative size-20 drop-shadow-[0_16px_44px_#8b5cf6bb]" />
         </span>
-        <h1 className="mt-8 text-[44px] font-semibold leading-none tracking-[-0.04em]">Vantage</h1>
+        <h1 className="mt-8 text-[44px] font-semibold leading-none tracking-[-0.04em]">Orbit</h1>
         <p className="mt-4 max-w-[17rem] text-[15px] leading-relaxed text-muted">
-          Alles van je webshop in één oogopslag.
+          Alles draait om jouw webshop.
         </p>
       </div>
 

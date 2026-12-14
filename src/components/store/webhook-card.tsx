@@ -31,7 +31,7 @@ export function WebhookCard({ url, hasSecret, stats }: {
   return (
     <Card title="Automatisch bijwerken" subtitle="WooCommerce-webhooks"
       action={active ? <Badge tone="positive" dot>Actief</Badge> : hasSecret ? <Badge tone="warning" dot>Wacht op eerste bericht</Badge> : <Badge dot>Nog instellen</Badge>}>
-      <p className="text-sm leading-relaxed text-muted">Met webhooks meldt je webshop elke bestelling en productwijziging direct aan Vantage. Je hoeft dan niet meer zelf te synchroniseren.</p>
+      <p className="text-sm leading-relaxed text-muted">Met webhooks meldt je webshop elke bestelling en productwijziging direct aan Orbit. Je hoeft dan niet meer zelf te synchroniseren.</p>
 
       <div className="mt-4 space-y-3">
         <CopyRow label="Aflever-URL" value={url} />
@@ -56,7 +56,7 @@ export function WebhookCard({ url, hasSecret, stats }: {
         {confirmNew && <p className="text-xs text-faint">Let op: daarna moet je het nieuwe geheim ook in alle webhooks in WooCommerce invullen.</p>}
       </div>
 
-      {rejectedRecently && <p role="alert" className="mt-4 rounded-xl bg-negative-soft px-4 py-3 text-sm text-negative">WooCommerce heeft een bericht gestuurd, maar Vantage heeft het geweigerd om {new Date(stats!.lastRejected!).toLocaleString("nl-NL")}. {stats!.rejectedError}</p>}
+      {rejectedRecently && <p role="alert" className="mt-4 rounded-xl bg-negative-soft px-4 py-3 text-sm text-negative">WooCommerce heeft een bericht gestuurd, maar Orbit heeft het geweigerd om {new Date(stats!.lastRejected!).toLocaleString("nl-NL")}. {stats!.rejectedError}</p>}
       {!active && stats?.lastPing && !rejectedRecently && <p role="status" className="mt-4 rounded-xl bg-positive-soft px-4 py-3 text-sm text-positive">Testbericht van WooCommerce ontvangen om {new Date(stats.lastPing).toLocaleString("nl-NL")}. Het adres werkt. Wijzig nu iets aan een product om het geheim te controleren.</p>}
 
       {(hasSecret || secret) && (
