@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Vantage design tokens — bron: CLAUDE.md §3 */
+@theme {
+  --color-bg: #111116;
+  --color-surface: #1d1d25;
+  --color-surface-2: #25252f;
+  --color-surface-3: #2e2e3a;
+  --color-line: #ffffff0f;
+  --color-line-strong: #ffffff1a;
+  --color-accent: #3676f6;
+  --color-accent-soft: #3676f61f;
+  --color-positive: #77e6b0;
+  --color-positive-soft: #77e6b01a;
+  --color-negative: #f16d72;
+  --color-negative-soft: #f16d721a;
+  --color-warning: #f5c16c;
+  --color-warning-soft: #f5c16c1a;
+  --color-text: #f4f2f9;
+  --color-muted: #a09eb0;
+  --color-faint: #6d6b7d;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.375rem;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { color-scheme: dark; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Getallen schuiven niet als ze veranderen */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Zachte achtergrondgloed, met mate (§3: effecten spaarzaam) */
+.app-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, #3676f614, transparent 60%),
+    radial-gradient(40rem 20rem at -10% 110%, #77e6b008, transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-in { animation: fade-up 0.4s var(--ease-out-quart) both; }

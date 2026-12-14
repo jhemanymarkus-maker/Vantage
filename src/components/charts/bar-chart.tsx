@@ -1,0 +1,36 @@
+"use client";
+
+import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
+
+export type BarPoint = { label: string; value: number };
+
+/**
+ * Staafgrafiek in Vantage-stijl: gedempte staven, de hoogste in accentblauw.
+ * Wordt alleen gerenderd met echte data; zonder data toont de kaart een lege staat.
+ */
+export function VantageBarChart({ data, format = (v) => String(v), height = 220 }: {
+  data: BarPoint[]; format?: (v: number) => string; height?: number;
+}) {
+  const max = Math.max(...data.map((d) => d.value));
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <BarChart data={data} margin={{ top: 8, right: 0, left: -12, bottom: 0 }} barCategoryGap="28%">
+        <CartesianGrid vertical={false} stroke="#ffffff0d" strokeDasharray="4 6" />
+        <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#6d6b7d", fontSize: 11 }} dy={6} />
+        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#6d6b7d", fontSize: 11 }} tickFormatter={format} width={56} />
+        <Tooltip
+          cursor={{ fill: "#ffffff08", radius: 10 }}
+          contentStyle={{ background: "#25252f", border: "1px solid #ffffff1a", borderRadius: 12, fontSize: 12, color: "#f4f2f9" }}
+          labelStyle={{ color: "#a09eb0" }}
+          formatter={(v) => [format(Number(v)), ""]}
+          separator=""
+        />
+        <Bar dataKey="value" radius={[10, 10, 10, 10]} animationDuration={500}>
+          {data.map((d, i) => (
+            <Cell key={i} fill={d.value === max && max > 0 ? "#3676f6" : "#2e2e3a"} />
+          ))}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
