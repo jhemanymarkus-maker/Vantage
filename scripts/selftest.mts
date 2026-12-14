@@ -27,7 +27,7 @@ const server = http.createServer((req, res) => {
   res.setHeader("x-wc-version", "11.3.2"); res.setHeader("content-type", "application/json"); res.end("[]");
 }).listen(0);
 await new Promise((r) => server.once("listening", r));
-const base = `http://127.0.0.1:${(server.address() as any).port}`;
+const base = `http://127.0.0.1:${(server.address() as import("node:net").AddressInfo).port}`;
 const good = await testWooConnection(base, "ck_goed", "cs_goed");
 t("goede sleutels: verbonden", good.ok && good.access.orders === "ok" && good.access.products === "ok");
 t("coupons zonder toegang wordt gemeld", good.ok && good.access.coupons === "denied");

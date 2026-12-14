@@ -15,6 +15,13 @@
       "when": 1797283969800,
       "tag": "0001_peaceful_domino",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797284589665,
+      "tag": "0002_aromatic_legion",
+      "breakpoints": true
     }
   ]
 }

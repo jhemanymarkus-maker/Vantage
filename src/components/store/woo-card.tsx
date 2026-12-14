@@ -12,9 +12,10 @@ import { disconnectWoo, retestWoo } from "@/lib/store/actions";
 type Access = Record<string, "ok" | "denied" | "error">;
 const LABELS: Record<string, string> = { orders: "Bestellingen", products: "Producten", customers: "Klanten", coupons: "Coupons" };
 
-export function WooCard({ storeUrl, conn }: {
+export function WooCard({ storeUrl, conn, lastSync }: {
   storeUrl: string;
   conn: { status: string; keyHint: string; access: Access; lastTestedAt: string | null; lastError: string | null } | null;
+  lastSync?: string | null;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -36,7 +37,7 @@ export function WooCard({ storeUrl, conn }: {
             <Row k="Webshop" v={storeUrl.replace("https://", "")} />
             <Row k="Sleutel" v={`ck_••••${conn.keyHint}`} />
             <Row k="Laatst getest" v={conn.lastTestedAt ? new Date(conn.lastTestedAt).toLocaleString("nl-NL") : "Nog nooit"} />
-            <Row k="Laatste synchronisatie" v="Nog niet (komt in fase 5)" />
+            <Row k="Laatste synchronisatie" v={lastSync ? new Date(lastSync).toLocaleString("nl-NL") : "Nog niet gesynchroniseerd"} />
           </dl>
           {conn.status === "error" && conn.lastError && <p role="alert" className="mt-4 rounded-xl bg-negative-soft px-4 py-3 text-sm text-negative">{conn.lastError}</p>}
           {conn.status === "connected" && (

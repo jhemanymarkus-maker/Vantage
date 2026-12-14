@@ -1,4 +1,4 @@
-import { boolean, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, integer, numeric, pgTable, text, timestamp, uniqueIndex, index } from "drizzle-orm/pg-core";
 
 // Tabellen voor Better Auth + eigen profielvelden (CLAUDE.md §5, stap 1).
 export const user = pgTable("user", {
@@ -78,4 +78,60 @@ export const wooConnection = pgTable("woo_connection", {
   lastError: text("last_error"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+// Fase 5: gesynchroniseerde WooCommerce-gegevens. Uniek per (store, woo-id): zo ontstaan nooit dubbele rijen.
+export const product = pgTable("product", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  wooId: integer("woo_id").notNull(),
+  name: text("name").notNull(),
+  sku: text("sku").notNull().default(""),
+  type: text("type").notNull().default("simple"),
+  status: text("status").notNull(), // publish | draft | pending | private
+  price: numeric("price", { precision: 12, scale: 2 }),
+  stockStatus: text("stock_status"),
+  stockQuantity: integer("stock_quantity"),
+  imageUrl: text("image_url"),
+  permalink: text("permalink"),
+  variationCount: integer("variation_count").notNull().default(0),
+  wooCreatedAt: timestamp("woo_created_at"),
+  wooModifiedAt: timestamp("woo_modified_at"),
+  syncedAt: timestamp("synced_at").notNull().defaultNow(),
+}, (t) => [uniqueIndex("product_store_woo_uq").on(t.storeId, t.wooId)]);
+
+export const order = pgTable("order", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  wooId: integer("woo_id").notNull(),
+  number: text("number").notNull(),
+  status: text("status").notNull(), // WooCommerce-status; fulfillment-status komt apart (CLAUDE.md §2)
+  currency: text("currency").notNull(),
+  total: numeric("total", { precision: 12, scale: 2 }).notNull(),
+  paymentMethod: text("payment_method"),
+  wooCreatedAt: timestamp("woo_created_at").notNull(),
+  syncedAt: timestamp("synced_at").notNull().defaultNow(),
+}, (t) => [uniqueIndex("order_store_woo_uq").on(t.storeId, t.wooId), index("order_created_idx").on(t.storeId, t.wooCreatedAt)]);
+
+export const orderItem = pgTable("order_item", {
+  id: text("id").primaryKey(), // `${storeId}:${orderWooId}:${itemWooId}`
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  orderWooId: integer("order_woo_id").notNull(),
+  productWooId: integer("product_woo_id").notNull(),
+  variationWooId: integer("variation_woo_id").notNull().default(0),
+  name: text("name").notNull(),
+  sku: text("sku").notNull().default(""),
+  quantity: integer("quantity").notNull(),
+  total: numeric("total", { precision: 12, scale: 2 }).notNull(),
+}, (t) => [index("order_item_product_idx").on(t.storeId, t.productWooId), index("order_item_order_idx").on(t.storeId, t.orderWooId)]);
+
+export const syncRun = pgTable("sync_run", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  startedAt: timestamp("started_at").notNull().defaultNow(),
+  finishedAt: timestamp("finished_at"),
+  status: text("status").notNull().default("running"), // running | success | partial | failed
+  products: integer("products"),
+  orders: integer("orders"),
+  error: text("error"),
 });

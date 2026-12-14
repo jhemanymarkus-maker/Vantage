@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { WooCard } from "@/components/store/woo-card";
 import { StoreForm } from "@/components/store/store-form";
 import { requireSession } from "@/lib/auth/session";
-import { getStoreForUser, getWooForStore } from "@/lib/store/queries";
+import { getLastSync, getStoreForUser, getWooForStore } from "@/lib/store/queries";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -13,6 +13,7 @@ export default async function SettingsPage() {
   const { user } = await requireSession();
   const store = (await getStoreForUser(user.id))!;
   const woo = await getWooForStore(store.id);
+  const { lastSuccess } = await getLastSync(store.id);
   return (
     <>
       <PageHeader title="Settings" description="Profiel, webshopgegevens en koppelingen." />
@@ -21,6 +22,7 @@ export default async function SettingsPage() {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         <WooCard
           storeUrl={store.url}
+          lastSync={lastSuccess?.finishedAt?.toISOString() ?? null}
           conn={woo ? { status: woo.status, keyHint: woo.keyHint, access: JSON.parse(woo.access), lastTestedAt: woo.lastTestedAt?.toISOString() ?? null, lastError: woo.lastError } : null}
         />
         <Card title="Andere koppelingen" subtitle="Buiten de huidige scope">

@@ -100,3 +100,16 @@ export async function disconnectWoo(): Promise<FormState> {
   revalidatePath("/", "layout");
   return { ok: true, message: "Koppeling verbroken. De sleutels zijn verwijderd." };
 }
+
+export async function syncNow(): Promise<FormState> {
+  const uid = await userId();
+  const s = await getStoreForUser(uid);
+  const w = s && (await getWooForStore(s.id));
+  if (!s || !w) return { ok: false, message: "Koppel eerst WooCommerce." };
+  const { syncStore } = await import("@/lib/woo/sync");
+  const r = await syncStore(s.id);
+  revalidatePath("/", "layout");
+  return r.ok
+    ? { ok: true, message: `Gelukt: ${r.products} producten en ${r.orders} bestellingen opgehaald.` }
+    : { ok: false, message: `Synchroniseren mislukt: ${r.error}` };
+}
