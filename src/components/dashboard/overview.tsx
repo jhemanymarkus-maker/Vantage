@@ -6,77 +6,62 @@ import { Segmented } from "@/components/ui/segmented";
 import { StatCard } from "@/components/ui/stat-card";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
-import { VantageBarChart, type BarPoint } from "@/components/charts/bar-chart";
+import { VantageBarChart } from "@/components/charts/bar-chart";
 import { PERIOD_LABEL, PERIOD_OPTIONS, type Period } from "@/lib/periods";
+import type { DashboardData, Point } from "@/lib/dashboard";
 
-/** Kerncijfers per periode. `null` betekent: geen gegevens — nooit verzonnen waarden. */
-export type DashboardMetrics = {
-  revenue: string | null;
-  netRevenue: string | null;
-  orders: string | null;
-  itemsSold: string | null;
-  avgOrderValue: string | null;
-  needsAction: string | null;
-  inProgress: string | null;
-  itemsSoldSeries: BarPoint[] | null;
-  revenueSeries: BarPoint[] | null;
-};
+const eur = (n: number) => n.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+const num = (n: number) => n.toLocaleString("nl-NL");
+// Procentuele verandering; null als er in de vorige periode niets was (delta zou dan 'oneindig' zijn).
+const delta = (cur: number, prev: number) => (prev > 0 ? ((cur - prev) / prev) * 100 : null);
 
-export function DashboardOverview({ metrics, connected }: { metrics: DashboardMetrics; connected: boolean }) {
+export function DashboardOverview({ data, connected }: { data: DashboardData | null; connected: boolean }) {
   const [period, setPeriod] = useState<Period>("month");
   const p = PERIOD_LABEL[period];
-  const reason = connected ? "Gegevens volgen na de eerste synchronisatie" : "WooCommerce nog niet gekoppeld";
+  const live = connected && !!data?.hasSync;
+  const reason = connected ? "Start de eerste synchronisatie bij Products" : "WooCommerce nog niet gekoppeld";
+  const s = live ? data!.periods[period] : null;
   const periodText = `${p.current} · ${p.compare}`;
+  const hasSales = !!s && (s.orders > 0 || s.prev.orders > 0 || s.itemsSeries.some((x) => x.value > 0));
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-medium text-muted">
-          Periode: <span className="text-text">{p.current}</span>
-        </h2>
+        <h2 className="text-sm font-medium text-muted">Periode: <span className="text-text">{p.current}</span></h2>
         <Segmented label="Periode kiezen" options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <StatCard featured label="Totale omzet" value={metrics.revenue} period={periodText} href="/analytics" unavailableReason={reason} />
-        <StatCard label="Verkochte producten" value={metrics.itemsSold} period={periodText} href="/products" unavailableReason={reason} />
-        <StatCard label="Bestellingen" value={metrics.orders} period={periodText} href="/orders" unavailableReason={reason} />
-        <StatCard label="Gem. orderwaarde" value={metrics.avgOrderValue} period={periodText} href="/analytics" unavailableReason={reason} />
-        <StatCard label="Netto omzet" value={metrics.netRevenue} period={periodText} href="/analytics" unavailableReason={reason} />
-        <StatCard label="Actie vereist" value={metrics.needsAction} period="Openstaande bestellingen" href="/orders?filter=actie" unavailableReason={reason} />
-        <StatCard label="Lopende bestellingen" value={metrics.inProgress} period="In behandeling" href="/orders?filter=lopend" unavailableReason={reason} />
+        <StatCard featured label="Totale omzet" value={s ? eur(s.revenue) : null} delta={s ? delta(s.revenue, s.prev.revenue) : null} period={periodText} href="/analytics" unavailableReason={reason} />
+        <StatCard label="Verkochte producten" value={s ? num(s.itemsSold) : null} delta={s ? delta(s.itemsSold, s.prev.itemsSold) : null} period={periodText} href="/products" unavailableReason={reason} />
+        <StatCard label="Bestellingen" value={s ? num(s.orders) : null} delta={s ? delta(s.orders, s.prev.orders) : null} period={periodText} href="/orders" unavailableReason={reason} />
+        <StatCard label="Gem. orderwaarde" value={s && s.avgOrderValue !== null ? eur(s.avgOrderValue) : null} delta={s && s.avgOrderValue !== null && s.prev.avgOrderValue ? delta(s.avgOrderValue, s.prev.avgOrderValue) : null} period={periodText} href="/analytics"
+          unavailableReason={live ? "Nog geen bestellingen in deze periode" : reason} />
+        <StatCard label="Netto omzet" value={null} period={periodText} href="/analytics" unavailableReason="Niet berekend: btw en terugbetalingen worden nog niet opgehaald" />
+        <StatCard label="Actie vereist" value={live ? num(data!.needsAction) : null} period="Wacht op betaling, in de wacht of mislukt" href="/orders?filter=actie" unavailableReason={reason} />
+        <StatCard label="Lopende bestellingen" value={live ? num(data!.inProgress) : null} period="In behandeling" href="/orders?filter=lopend" unavailableReason={reason} />
         <StatCard label="Netto winst" value={null} period={periodText} href="/financials" unavailableReason="Niet berekend: kosteninformatie ontbreekt" />
       </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
-        <ChartCard title="Verkochte producten" subtitle={`Aantal stuks · ${p.current.toLowerCase()}`} href="/products"
-          data={metrics.itemsSoldSeries} connected={connected} icon={PackageOpen} />
-        <ChartCard title="Omzet over tijd" subtitle={`In euro · ${p.current.toLowerCase()}`} href="/analytics"
-          data={metrics.revenueSeries} connected={connected} icon={BarChart3}
-          format={(v) => `€${v.toLocaleString("nl-NL")}`} />
+        <ChartCard title="Verkochte producten" subtitle={`Aantal stuks · ${p.current.toLowerCase()}`} href="/products" data={hasSales ? s!.itemsSeries : null} live={live} icon={PackageOpen} />
+        <ChartCard title="Omzet over tijd" subtitle={`In euro · ${p.current.toLowerCase()}`} href="/analytics" data={hasSales ? s!.revenueSeries : null} live={live} icon={BarChart3} format={(v) => `€${v.toLocaleString("nl-NL")}`} />
       </div>
+      {live && <p className="text-xs text-faint">Bron: WooCommerce · telt bestellingen in behandeling, afgerond of in de wacht · tijden in jouw tijdzone.</p>}
     </div>
   );
 }
 
-function ChartCard({ title, subtitle, href, data, connected, icon, format }: {
-  title: string; subtitle: string; href: string; data: BarPoint[] | null; connected: boolean;
-  icon: typeof BarChart3; format?: (v: number) => string;
+function ChartCard({ title, subtitle, href, data, live, icon, format }: {
+  title: string; subtitle: string; href: string; data: Point[] | null; live: boolean; icon: typeof BarChart3; format?: (v: number) => string;
 }) {
   return (
     <Card title={title} subtitle={subtitle} href={href}>
-      {data && data.length > 0 ? (
-        <VantageBarChart data={data} format={format} />
-      ) : (
-        <EmptyState
-          compact
-          icon={icon}
-          title={connected ? "Wacht op eerste synchronisatie" : "Nog geen gegevens"}
-          description={connected
-            ? "WooCommerce is verbonden. Het ophalen van je bestellingen wordt gebouwd in fase 5."
-            : "Koppel WooCommerce om je verkopen over tijd te zien."}
-          action={connected ? undefined : { label: "WooCommerce koppelen", href: "/settings" }}
-        />
+      {data ? <VantageBarChart data={data} format={format} /> : (
+        <EmptyState compact icon={icon}
+          title={live ? "Nog geen verkopen in deze periode" : "Nog geen gegevens"}
+          description={live ? "Zodra er een bestelling binnenkomt en je synchroniseert, verschijnt die hier." : "Koppel WooCommerce en start de eerste synchronisatie om je verkopen te zien."}
+          action={live ? undefined : { label: "Naar koppelingen", href: "/settings" }} />
       )}
     </Card>
   );
