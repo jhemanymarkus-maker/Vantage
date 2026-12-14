@@ -1,5 +1,6 @@
 import { Bell } from "lucide-react";
 import { LogoMark } from "./logo";
+import { LogoutButton } from "./logout-button";
 
 /** Bovenbalk. Meldingen komen in fase 14; tot dan staat de knop zichtbaar uit. */
 export function Topbar() {
@@ -21,6 +22,7 @@ export function Topbar() {
         >
           <Bell className="size-[18px]" strokeWidth={1.8} />
         </button>
+        <LogoutButton />
       </div>
     </div>
   );

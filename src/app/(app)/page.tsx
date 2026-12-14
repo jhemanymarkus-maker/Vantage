@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { getWooCommerceConnection } from "@/lib/connections";
 import { AUTOMATIONS } from "@/lib/automations";
+import { requireSession } from "@/lib/auth/session";
 
 const NO_DATA: DashboardMetrics = {
   revenue: null, netRevenue: null, orders: null, itemsSold: null, avgOrderValue: null,
@@ -16,13 +17,13 @@ const NO_DATA: DashboardMetrics = {
 
 export default async function DashboardPage() {
   await connection(); // altijd per verzoek renderen: begroeting en datum moeten actueel zijn
+  const { user } = await requireSession();
   const woo = await getWooCommerceConnection();
   const connected = woo.state === "connected";
 
   return (
     <>
-      {/* Voornaam komt uit het Personal Profile (fase 2) */}
-      <Greeting firstName={null} />
+      <Greeting firstName={user.firstName} timeZone={user.timezone} />
       <ConnectionNotice connection={woo} />
       <DashboardOverview metrics={NO_DATA} connected={connected} />
 

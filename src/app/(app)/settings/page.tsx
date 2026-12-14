@@ -5,10 +5,12 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getWooCommerceConnection } from "@/lib/connections";
+import { requireSession } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
+  const { user } = await requireSession();
   const woo = await getWooCommerceConnection();
   const connected = woo.state === "connected";
   return (
@@ -48,7 +50,12 @@ export default async function SettingsPage() {
       <h2 className="mb-3 mt-8 text-sm font-medium text-muted">Account</h2>
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         <Card title="Persoonlijk profiel" subtitle="Naam, e-mail, tijdzone en taal" action={<UserRound className="size-4 text-faint" />}>
-          <p className="text-sm text-muted">Wordt gebouwd in fase 2, samen met het inloggen.</p>
+          <dl className="space-y-2 text-[13px]">
+            <Row k="Naam" v={`${user.firstName} ${user.lastName}`} />
+            <Row k="E-mailadres" v={user.email} />
+            <Row k="Tijdzone" v={user.timezone} />
+            <Row k="Taal" v="Nederlands" />
+          </dl>
         </Card>
         <Card title="Webshopgegevens" subtitle="Naam, URL, valuta en land" action={<Store className="size-4 text-faint" />}>
           <p className="text-sm text-muted">Wordt gebouwd in fase 3 (onboarding).</p>
