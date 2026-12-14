@@ -16,7 +16,7 @@ export function LogoutButton() {
         router.replace("/login");
         router.refresh();
       }}
-      className="grid size-10 place-items-center rounded-full bg-surface text-muted ring-1 ring-line transition-[background-color,color,transform] hover:bg-text hover:text-bg active:scale-95"
+      className="grid size-10 place-items-center btn-glass rounded-full text-muted transition-[background-color,color,transform] hover:bg-text hover:text-bg active:scale-95"
     >
       <LogOut className="size-[18px]" strokeWidth={1.8} />
     </button>

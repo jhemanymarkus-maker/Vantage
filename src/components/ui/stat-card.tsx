@@ -12,25 +12,26 @@ type StatCardProps = {
   href: string;
   unavailableReason?: string;
   featured?: boolean;
+  /** volgorde voor de binnenkomst-animatie */
+  index?: number;
 };
 
-export function StatCard({ label, value, delta = null, period, href, unavailableReason, featured }: StatCardProps) {
+export function StatCard({ label, value, delta = null, period, href, unavailableReason, featured, index = 0 }: StatCardProps) {
   const missing = value === null;
   return (
     <Link
       href={href}
       className={cn(
-        "group relative flex min-h-32 flex-col justify-between rounded-[var(--radius-card)] p-4 sm:min-h-36 sm:p-5 ring-1 transition-[transform,background-color] duration-200 active:scale-[0.99]",
-        featured
-          ? "bg-[linear-gradient(135deg,#3676f6_0%,#2a5fd0_55%,#1f3f8a_100%)] ring-white/10 hover:brightness-110"
-          : "bg-surface ring-line hover:bg-surface-2",
+        "rise group relative flex min-h-32 flex-col justify-between rounded-[var(--radius-card)] p-4 sm:min-h-36 sm:p-5",
+        featured ? "glass-accent" : "glass",
       )}
+      style={{ "--i": index } as React.CSSProperties}
     >
       <div className="flex items-start justify-between gap-3">
         <span className={cn("text-[13px]", featured ? "text-white/80" : "text-muted")}>{label}</span>
         <span className={cn(
           "grid size-8 place-items-center rounded-full transition-colors",
-          featured ? "bg-white/15 text-white group-hover:bg-white group-hover:text-accent" : "bg-surface-3 text-muted group-hover:bg-text group-hover:text-bg",
+          featured ? "bg-white/20 text-white group-hover:bg-white group-hover:text-accent" : "btn-glass text-muted group-hover:bg-text group-hover:text-bg",
         )}>
           <ArrowUpRight className="size-3.5" />
         </span>

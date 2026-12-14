@@ -8,7 +8,7 @@ import { Field } from "@/components/ui/field";
 export type StoreDefaults = { name: string; url: string; email: string; currency: string; country: string };
 
 const COUNTRIES = [["NL", "Nederland"], ["BE", "België"], ["DE", "Duitsland"], ["FR", "Frankrijk"], ["GB", "Verenigd Koninkrijk"], ["US", "Verenigde Staten"]] as const;
-const selectCls = "h-12 w-full rounded-2xl bg-surface px-4 text-base text-text ring-1 ring-line-strong focus:outline-none focus:ring-2 focus:ring-accent sm:text-sm";
+const selectCls = "h-12 w-full rounded-2xl bg-white/[0.04] px-4 text-base text-text ring-1 ring-white/10 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-accent sm:text-sm";
 
 export function StoreForm({ defaults, submitLabel, onDone }: { defaults?: StoreDefaults; submitLabel: string; onDone?: (url: string) => void }) {
   const [state, action, pending] = useActionState<FormState, FormData>(async (prev, fd) => {

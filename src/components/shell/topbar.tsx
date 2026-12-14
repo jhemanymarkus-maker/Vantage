@@ -18,7 +18,7 @@ export function Topbar() {
           disabled
           title="Meldingen zijn nog niet beschikbaar (fase 14)"
           aria-label="Meldingen (nog niet beschikbaar)"
-          className="grid size-10 cursor-not-allowed place-items-center rounded-full bg-surface text-faint ring-1 ring-line"
+          className="grid size-10 btn-glass cursor-not-allowed place-items-center rounded-full text-faint"
         >
           <Bell className="size-[18px]" strokeWidth={1.8} />
         </button>

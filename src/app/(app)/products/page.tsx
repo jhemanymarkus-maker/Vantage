@@ -41,7 +41,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       {failed && <p role="alert" className="mb-4 rounded-xl bg-negative-soft px-4 py-3 text-sm text-negative">De laatste synchronisatie is mislukt: {last.error}</p>}
       {lastSuccess && <p className="mb-4 text-xs text-faint">Laatst bijgewerkt: {when(lastSuccess.finishedAt?.toISOString() ?? null)} · {lastSuccess.products} producten · bron: WooCommerce</p>}
 
-      <div className="rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
+      <div className="glass rise rounded-[var(--radius-card)]">
         <form className="border-b border-line p-3 sm:p-4" role="search">
           <label className="relative block">
             <span className="sr-only">Zoeken</span>

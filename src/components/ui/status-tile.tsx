@@ -1,22 +1,20 @@
 import { cn } from "@/lib/cn";
 
 const accents = {
-  blue: "before:bg-[#3676f6]",
-  amber: "before:bg-[#f5c16c]",
-  violet: "before:bg-[#9b8cf5]",
-  green: "before:bg-[#77e6b0]",
-  red: "before:bg-[#f16d72]",
+  blue: "from-[#6ea0ff] to-[#3676f6]",
+  amber: "from-[#ffd98f] to-[#f5c16c]",
+  violet: "from-[#b8abff] to-[#7c5cff]",
+  green: "from-[#a8f5cf] to-[#77e6b0]",
+  red: "from-[#ff9a9e] to-[#f16d72]",
 } as const;
 
 /** Statuskaart met gekleurde bovenrand, zoals de orderstatus-kaarten uit de referenties. */
-export function StatusTile({ label, value, hint, color }: {
-  label: string; value: number | null; hint: string; color: keyof typeof accents;
+export function StatusTile({ label, value, hint, color, index = 0 }: {
+  label: string; value: number | null; hint: string; color: keyof typeof accents; index?: number;
 }) {
   return (
-    <div className={cn(
-      "relative overflow-hidden rounded-2xl bg-surface p-4 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1",
-      accents[color],
-    )}>
+    <div className="glass rise overflow-hidden rounded-2xl p-4" style={{ "--i": index } as React.CSSProperties}>
+      <span aria-hidden className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", accents[color])} />
       <p className="text-xs text-muted">{label}</p>
       <p className={cn("tabular mt-3 text-2xl font-semibold tracking-[-0.03em]", value === null && "text-faint")}>
         {value === null ? "—" : value.toLocaleString("nl-NL")}

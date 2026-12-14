@@ -63,7 +63,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         </div>
       )}
 
-      <div className="rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
+      <div className="glass rise rounded-[var(--radius-card)]">
         <form className="border-b border-line p-3 sm:p-4" role="search">
           {filter !== "alle" && <input type="hidden" name="filter" value={filter} />}
           <label className="relative block">

@@ -32,15 +32,15 @@ export function DashboardOverview({ data, connected }: { data: DashboardData | n
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <StatCard featured label="Totale omzet" value={s ? eur(s.revenue) : null} delta={s ? delta(s.revenue, s.prev.revenue) : null} period={periodText} href="/analytics" unavailableReason={reason} />
-        <StatCard label="Verkochte producten" value={s ? num(s.itemsSold) : null} delta={s ? delta(s.itemsSold, s.prev.itemsSold) : null} period={periodText} href="/products" unavailableReason={reason} />
-        <StatCard label="Bestellingen" value={s ? num(s.orders) : null} delta={s ? delta(s.orders, s.prev.orders) : null} period={periodText} href="/orders" unavailableReason={reason} />
-        <StatCard label="Gem. orderwaarde" value={s && s.avgOrderValue !== null ? eur(s.avgOrderValue) : null} delta={s && s.avgOrderValue !== null && s.prev.avgOrderValue ? delta(s.avgOrderValue, s.prev.avgOrderValue) : null} period={periodText} href="/analytics"
+        <StatCard index={0} featured label="Totale omzet" value={s ? eur(s.revenue) : null} delta={s ? delta(s.revenue, s.prev.revenue) : null} period={periodText} href="/analytics" unavailableReason={reason} />
+        <StatCard index={1} label="Verkochte producten" value={s ? num(s.itemsSold) : null} delta={s ? delta(s.itemsSold, s.prev.itemsSold) : null} period={periodText} href="/products" unavailableReason={reason} />
+        <StatCard index={2} label="Bestellingen" value={s ? num(s.orders) : null} delta={s ? delta(s.orders, s.prev.orders) : null} period={periodText} href="/orders" unavailableReason={reason} />
+        <StatCard index={3} label="Gem. orderwaarde" value={s && s.avgOrderValue !== null ? eur(s.avgOrderValue) : null} delta={s && s.avgOrderValue !== null && s.prev.avgOrderValue ? delta(s.avgOrderValue, s.prev.avgOrderValue) : null} period={periodText} href="/analytics"
           unavailableReason={live ? "Nog geen bestellingen in deze periode" : reason} />
-        <StatCard label="Netto omzet" value={null} period={periodText} href="/analytics" unavailableReason="Niet berekend: btw en terugbetalingen worden nog niet opgehaald" />
-        <StatCard label="Actie vereist" value={live ? num(data!.needsAction) : null} period="Wacht op betaling, in de wacht of mislukt" href="/orders?filter=actie" unavailableReason={reason} />
-        <StatCard label="Lopende bestellingen" value={live ? num(data!.inProgress) : null} period="In behandeling" href="/orders?filter=lopend" unavailableReason={reason} />
-        <StatCard label="Netto winst" value={null} period={periodText} href="/financials" unavailableReason="Niet berekend: kosteninformatie ontbreekt" />
+        <StatCard index={4} label="Netto omzet" value={null} period={periodText} href="/analytics" unavailableReason="Niet berekend: btw en terugbetalingen worden nog niet opgehaald" />
+        <StatCard index={5} label="Actie vereist" value={live ? num(data!.needsAction) : null} period="Wacht op betaling, in de wacht of mislukt" href="/orders?filter=actie" unavailableReason={reason} />
+        <StatCard index={6} label="Lopende bestellingen" value={live ? num(data!.inProgress) : null} period="In behandeling" href="/orders?filter=lopend" unavailableReason={reason} />
+        <StatCard index={7} label="Netto winst" value={null} period={periodText} href="/financials" unavailableReason="Niet berekend: kosteninformatie ontbreekt" />
       </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">

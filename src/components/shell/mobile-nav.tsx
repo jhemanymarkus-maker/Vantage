@@ -22,7 +22,7 @@ export function MobileNav() {
       )}
       <div
         className={cn(
-          "fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 rounded-3xl bg-surface p-2 ring-1 ring-line-strong transition-[opacity,transform] duration-200 md:hidden",
+          "fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-50 rounded-3xl bg-[#17171f]/95 p-2 ring-1 ring-white/10 shadow-2xl backdrop-blur-xl transition-[opacity,transform] duration-200 md:hidden",
           open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
         )}
         role="dialog"
@@ -45,7 +45,7 @@ export function MobileNav() {
         aria-label="Hoofdnavigatie"
         className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden"
       >
-        <div className="flex w-full max-w-sm items-center justify-between rounded-full bg-[#0c0c10]/90 p-1.5 ring-1 ring-line-strong backdrop-blur-xl">
+        <div className="flex w-full max-w-sm items-center justify-between rounded-full bg-[#14141b]/75 p-1.5 ring-1 ring-white/10 shadow-[0_20px_50px_-12px_#000,inset_0_1px_0_#ffffff14] backdrop-blur-2xl">
           {primary.map((item) => {
             const Icon = item.icon;
             const active = isActive(pathname, item.href);

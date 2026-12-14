@@ -71,7 +71,7 @@ export function SetupForm() {
       <div>
         <label htmlFor="timezone" className="mb-1.5 block text-[13px] font-medium text-muted">Tijdzone</label>
         <select id="timezone" name="timezone" defaultValue={defaultZone}
-          className="h-12 w-full rounded-2xl bg-surface px-4 text-base text-text ring-1 ring-line-strong focus:outline-none focus:ring-2 focus:ring-accent sm:text-sm">
+          className="h-12 w-full rounded-2xl bg-white/[0.04] px-4 text-base text-text ring-1 ring-white/10 focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-accent sm:text-sm">
           {ZONES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
         <p className="mt-1.5 text-xs text-faint">Bepaalt je begroeting en de tijden in de app.</p>

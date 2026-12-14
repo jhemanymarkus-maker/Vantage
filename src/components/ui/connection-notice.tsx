@@ -7,7 +7,7 @@ export function ConnectionNotice({ connection }: { connection: ConnectionInfo })
   if (connection.state === "connected") return null;
   const error = connection.state === "error";
   return (
-    <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 glass rise rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
         <span className={`mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl ${error ? "bg-negative-soft text-negative" : "bg-warning-soft text-warning"}`}>
           <PlugZap className="size-4" />
@@ -21,7 +21,7 @@ export function ConnectionNotice({ connection }: { connection: ConnectionInfo })
           </p>
         </div>
       </div>
-      <Link href="/settings" className="shrink-0 self-start rounded-full bg-surface-3 px-4 py-2 text-xs font-medium ring-1 ring-line-strong transition-colors hover:bg-text hover:text-bg sm:self-auto">
+      <Link href="/settings" className="btn-glass shrink-0 self-start rounded-full px-4 py-2 text-xs font-medium transition-colors hover:bg-text hover:text-bg sm:self-auto">
         Naar koppelingen
       </Link>
     </div>

@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <LogoMark className="size-11" />
         <span className="text-xl font-semibold tracking-[-0.03em]">Vantage</span>
       </div>
-      <Suspense>{children}</Suspense>
+      <div className="glass rise rounded-[28px] p-6 sm:p-8"><Suspense>{children}</Suspense></div>
     </main>
   );
 }

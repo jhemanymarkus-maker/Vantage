@@ -15,7 +15,7 @@ export function TableShell({ columns, searchPlaceholder, empty, rows }: {
   const hasRows = !!rows;
   const why = hasRows ? undefined : "Beschikbaar zodra er gegevens zijn";
   return (
-    <div className="rounded-[var(--radius-card)] bg-surface ring-1 ring-line">
+    <div className="glass rise rounded-[var(--radius-card)]">
       <div className="flex flex-col gap-2 border-b border-line p-3 sm:flex-row sm:items-center sm:p-4">
         <label className="relative flex-1">
           <span className="sr-only">Zoeken</span>

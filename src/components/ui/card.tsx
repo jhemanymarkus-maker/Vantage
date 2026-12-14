@@ -16,8 +16,7 @@ export function Card({ title, subtitle, href, action, className, children }: Car
   return (
     <section
       className={cn(
-        "relative rounded-[var(--radius-card)] bg-surface p-5 ring-1 ring-line sm:p-6",
-        "shadow-[0_1px_0_0_#ffffff08_inset,0_20px_40px_-24px_#00000080]",
+        "glass rise rounded-[var(--radius-card)] p-5 sm:p-6",
         className,
       )}
     >
@@ -43,9 +42,9 @@ export function CardLink({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       aria-label={`${label} openen`}
-      className="grid size-9 place-items-center rounded-full bg-surface-3 text-muted transition-[background-color,color,transform] duration-200 hover:bg-text hover:text-bg active:scale-95"
+      className="btn-glass grid size-9 place-items-center rounded-full text-muted transition-[background-color,color,transform] duration-200 hover:bg-text hover:text-bg hover:[&>svg]:rotate-12 active:scale-95"
     >
-      <ArrowUpRight className="size-4" strokeWidth={2} />
+      <ArrowUpRight className="size-4 transition-transform duration-300" strokeWidth={2} />
     </Link>
   );
 }

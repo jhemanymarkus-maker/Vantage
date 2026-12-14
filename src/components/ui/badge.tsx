@@ -16,7 +16,7 @@ export function Badge({ tone = "neutral", dot, className, children }: {
 }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium leading-none whitespace-nowrap", tones[tone], className)}>
-      {dot && <span className="size-1.5 rounded-full bg-current" aria-hidden />}
+      {dot && <span className={cn("size-1.5 rounded-full bg-current", tone === "positive" && "pulse-dot")} aria-hidden />}
       {children}
     </span>
   );
