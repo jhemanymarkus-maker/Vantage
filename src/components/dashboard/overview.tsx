@@ -7,6 +7,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { VantageBarChart } from "@/components/charts/bar-chart";
+import { VantageAreaChart } from "@/components/charts/area-chart";
 import { PERIOD_LABEL, PERIOD_OPTIONS, type Period } from "@/lib/periods";
 import type { DashboardData, Point } from "@/lib/dashboard";
 
@@ -45,19 +46,22 @@ export function DashboardOverview({ data, connected }: { data: DashboardData | n
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
         <ChartCard title="Verkochte producten" subtitle={`Aantal stuks · ${p.current.toLowerCase()}`} href="/products" data={hasSales ? s!.itemsSeries : null} live={live} icon={PackageOpen} />
-        <ChartCard title="Omzet over tijd" subtitle={`In euro · ${p.current.toLowerCase()}`} href="/analytics" data={hasSales ? s!.revenueSeries : null} live={live} icon={BarChart3} format={(v) => `€${v.toLocaleString("nl-NL")}`} />
+        <ChartCard title="Omzet over tijd" subtitle={`Opgebouwd in euro · ${p.current.toLowerCase()}`} href="/analytics" data={hasSales ? s!.revenueSeries : null} live={live} icon={BarChart3} area format={(v) => `€${v.toLocaleString("nl-NL")}`} />
       </div>
       {live && <p className="text-xs text-faint">Bron: WooCommerce · telt bestellingen in behandeling, afgerond of in de wacht · tijden in jouw tijdzone.</p>}
     </div>
   );
 }
 
-function ChartCard({ title, subtitle, href, data, live, icon, format }: {
-  title: string; subtitle: string; href: string; data: Point[] | null; live: boolean; icon: typeof BarChart3; format?: (v: number) => string;
+// Opgebouwde som: laat zien hoe de omzet door de periode heen groeit (rustiger dan losse dagen met €0).
+const cumulative = (d: Point[]) => { let t = 0; return d.map((x) => ({ label: x.label, value: Math.round((t += x.value) * 100) / 100 })); };
+
+function ChartCard({ title, subtitle, href, data, live, icon, format, area }: {
+  title: string; subtitle: string; href: string; data: Point[] | null; live: boolean; icon: typeof BarChart3; format?: (v: number) => string; area?: boolean;
 }) {
   return (
     <Card title={title} subtitle={subtitle} href={href}>
-      {data ? <VantageBarChart data={data} format={format} /> : (
+      {data ? (area ? <VantageAreaChart data={cumulative(data)} format={format} /> : <VantageBarChart data={data} format={format} />) : (
         <EmptyState compact icon={icon}
           title={live ? "Nog geen verkopen in deze periode" : "Nog geen gegevens"}
           description={live ? "Zodra er een bestelling binnenkomt en je synchroniseert, verschijnt die hier." : "Koppel WooCommerce en start de eerste synchronisatie om je verkopen te zien."}

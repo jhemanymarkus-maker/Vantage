@@ -9,15 +9,15 @@ const accents = {
 } as const;
 
 /** Statuskaart met gekleurde bovenrand, zoals de orderstatus-kaarten uit de referenties. */
-export function StatusTile({ label, value, hint, color, index = 0 }: {
-  label: string; value: number | null; hint: string; color: keyof typeof accents; index?: number;
+export function StatusTile({ label, value, display, hint, color, index = 0 }: {
+  label: string; value: number | null; display?: string; hint: string; color: keyof typeof accents; index?: number;
 }) {
   return (
     <div className="glass rise overflow-hidden rounded-2xl p-4" style={{ "--i": index } as React.CSSProperties}>
       <span aria-hidden className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", accents[color])} />
       <p className="text-xs text-muted">{label}</p>
-      <p className={cn("tabular mt-3 text-2xl font-semibold tracking-[-0.03em]", value === null && "text-faint")}>
-        {value === null ? "—" : value.toLocaleString("nl-NL")}
+      <p className={cn("tabular mt-3 text-2xl font-semibold tracking-[-0.03em]", value === null && !display && "text-faint")}>
+        {display ?? (value === null ? "—" : value.toLocaleString("nl-NL"))}
       </p>
       <p className="mt-1 text-[11px] text-faint">{hint}</p>
     </div>

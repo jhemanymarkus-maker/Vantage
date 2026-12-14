@@ -19,6 +19,7 @@ export function Background() {
         <div className="orb orb-b" />
         <div className="orb orb-c" />
       </div>
+      <div className="floor" />
       <div className="dots" />
     </div>
   );

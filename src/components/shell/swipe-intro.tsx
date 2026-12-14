@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronUp } from "lucide-react";
 import { LogoMark } from "./logo";
+import { Orbit } from "@/components/ui/orbit";
 
 const THRESHOLD = 0.22; // deel van schermhoogte dat je minimaal moet vegen
 const FLING = 0.5; // px/ms: snelle veeg opent ook bij korte afstand
@@ -79,13 +80,14 @@ export function SwipeIntro() {
       style={{ touchAction: "none" }}
       className="fixed inset-0 z-[100] flex select-none flex-col items-center justify-between overflow-hidden bg-bg px-8 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-[calc(6rem+env(safe-area-inset-top))] outline-none md:hidden"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_48%_at_50%_26%,#3676f64d,transparent_70%),radial-gradient(60%_40%_at_90%_80%,#7c5cff33,transparent_70%),radial-gradient(60%_35%_at_10%_100%,#77e6b01f,transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_48%_at_50%_26%,#8b5cf64d,transparent_70%),linear-gradient(to_top,#6a3fd180,#3b1d8f40_30%,transparent_62%)]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(#ffffff26_1px,transparent_1.2px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_70%_45%_at_50%_30%,#000,transparent_75%)]" />
 
       <div className="relative flex flex-col items-center text-center">
         <span className="intro-float relative grid place-items-center">
-          <span aria-hidden className="absolute size-36 rounded-full bg-[radial-gradient(closest-side,#3676f666,transparent)] blur-xl" />
-          <LogoMark className="relative size-20 drop-shadow-[0_16px_44px_#3676f6aa]" />
+          <Orbit className="absolute w-[22rem] max-w-none opacity-80" />
+          <span aria-hidden className="absolute size-36 rounded-full bg-[radial-gradient(closest-side,#8b5cf666,transparent)] blur-xl" />
+          <LogoMark className="relative size-20 drop-shadow-[0_16px_44px_#8b5cf6bb]" />
         </span>
         <h1 className="mt-8 text-[44px] font-semibold leading-none tracking-[-0.04em]">Vantage</h1>
         <p className="mt-4 max-w-[17rem] text-[15px] leading-relaxed text-muted">

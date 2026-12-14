@@ -39,7 +39,7 @@ export function StatCard({ label, value, delta = null, period, href, unavailable
 
       <div className="mt-4">
         <div className="flex flex-wrap items-baseline gap-2">
-          <span className={cn("tabular text-[22px] sm:text-[28px] font-semibold leading-none tracking-[-0.03em]", missing && (featured ? "text-white/40" : "text-faint"))}>
+          <span className={cn("tabular font-semibold leading-none tracking-[-0.03em]", featured ? "text-[24px] sm:text-[32px]" : "text-[22px] sm:text-[28px]", missing && (featured ? "text-white/40" : "text-faint"))}>
             {missing ? "—" : value}
           </span>
           {!missing && delta !== null && <Delta value={delta} onAccent={featured} />}

@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import { SwipeIntro } from "@/components/shell/swipe-intro";
 import { Background } from "@/components/shell/background";
 import { GlassEffects } from "@/components/shell/glass-effects";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+// Breed, technisch grotesk-lettertype zoals in het voorbeeld.
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Vantage", template: "%s · Vantage" },
@@ -20,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#111116", viewportFit: "cover" 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl" className={jakarta.variable}>
+    <html lang="nl" className={grotesk.variable}>
       <body className="min-h-dvh">
         <Suspense fallback={<div className="bg-ambient" data-tone="dashboard" aria-hidden />}><Background /></Suspense>
         <GlassEffects />

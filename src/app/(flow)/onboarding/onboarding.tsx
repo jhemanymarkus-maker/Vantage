@@ -32,7 +32,7 @@ export function Onboarding({ firstName, store }: { firstName: string; store: Sto
           <p className="mb-7 mt-1.5 text-sm text-muted">Zo kan Vantage je bestellingen en verkochte producten lezen. Er wordt niets in je webshop gewijzigd.</p>
           <WooConnectForm storeUrl={url} onDone={go} />
           <button onClick={() => setStep(1)} className="mt-5 w-full text-center text-sm text-muted underline underline-offset-4">Webshopgegevens aanpassen</button>
-          <button onClick={go} className="mt-3 w-full text-center text-xs text-faint underline underline-offset-4">Later koppelen, eerst naar het dashboard</button>
+          <button onClick={go} className="btn-outline mt-4 h-11 w-full rounded-full text-sm font-medium">Later koppelen, eerst naar het dashboard</button>
         </>
       )}
     </>
