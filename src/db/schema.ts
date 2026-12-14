@@ -110,6 +110,9 @@ export const order = pgTable("order", {
   currency: text("currency").notNull(),
   total: numeric("total", { precision: 12, scale: 2 }).notNull(),
   paymentMethod: text("payment_method"),
+  customerName: text("customer_name"),
+  customerEmail: text("customer_email"),
+  country: text("country"),
   wooCreatedAt: timestamp("woo_created_at").notNull(),
   syncedAt: timestamp("synced_at").notNull().defaultNow(),
 }, (t) => [uniqueIndex("order_store_woo_uq").on(t.storeId, t.wooId), index("order_created_idx").on(t.storeId, t.wooCreatedAt)]);

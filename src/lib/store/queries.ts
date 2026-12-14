@@ -57,8 +57,11 @@ export async function getWebhookStats(storeId: string) {
            count(*) filter (where status = 'failed')::int as failed,
            max(received_at) filter (where status = 'processed') as "lastOk",
            (select error from webhook_event where store_id = ${storeId} and status = 'failed' order by received_at desc limit 1) as "lastError",
-           (select max(received_at) from webhook_event where store_id = ${storeId} and status = 'failed') as "lastFail"
-    from webhook_event where store_id = ${storeId}
-  `)).rows[0] as { processed: number; failed: number; lastOk: string | null; lastError: string | null; lastFail: string | null };
+           (select max(received_at) from webhook_event where store_id = ${storeId} and status = 'failed') as "lastFail",
+           (select received_at from webhook_event where id = ${storeId + ":ping-last"}) as "lastPing",
+           (select received_at from webhook_event where id = ${storeId + ":rejected-last"}) as "lastRejected",
+           (select error from webhook_event where id = ${storeId + ":rejected-last"}) as "rejectedError"
+    from webhook_event where store_id = ${storeId} and status in ('processed','failed')
+  `)).rows[0] as { processed: number; failed: number; lastOk: string | null; lastError: string | null; lastFail: string | null; lastPing: string | null; lastRejected: string | null; rejectedError: string | null };
   return rows;
 }

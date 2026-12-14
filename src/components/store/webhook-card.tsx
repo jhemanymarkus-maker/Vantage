@@ -12,13 +12,14 @@ const TOPICS = ["Bestelling aangemaakt", "Bestelling bijgewerkt", "Product aange
 
 export function WebhookCard({ url, hasSecret, stats }: {
   url: string; hasSecret: boolean;
-  stats: { processed: number; failed: number; lastOk: string | null; lastError: string | null } | null;
+  stats: { processed: number; failed: number; lastOk: string | null; lastError: string | null; lastPing: string | null; lastRejected: string | null; rejectedError: string | null } | null;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [secret, setSecret] = useState<string | null>(null);
   const [confirmNew, setConfirmNew] = useState(false);
   const active = (stats?.processed ?? 0) > 0;
+  const rejectedRecently = !!stats?.lastRejected && (!stats.lastOk || new Date(stats.lastRejected) > new Date(stats.lastOk));
 
   const generate = () => start(async () => {
     const r = await createWebhookSecret();
@@ -54,6 +55,9 @@ export function WebhookCard({ url, hasSecret, stats }: {
         )}
         {confirmNew && <p className="text-xs text-faint">Let op: daarna moet je het nieuwe geheim ook in alle webhooks in WooCommerce invullen.</p>}
       </div>
+
+      {rejectedRecently && <p role="alert" className="mt-4 rounded-xl bg-negative-soft px-4 py-3 text-sm text-negative">WooCommerce heeft een bericht gestuurd, maar Vantage heeft het geweigerd om {new Date(stats!.lastRejected!).toLocaleString("nl-NL")}. {stats!.rejectedError}</p>}
+      {!active && stats?.lastPing && !rejectedRecently && <p role="status" className="mt-4 rounded-xl bg-positive-soft px-4 py-3 text-sm text-positive">Testbericht van WooCommerce ontvangen om {new Date(stats.lastPing).toLocaleString("nl-NL")}. Het adres werkt. Wijzig nu iets aan een product om het geheim te controleren.</p>}
 
       {(hasSecret || secret) && (
         <ol className="mt-5 space-y-2 rounded-2xl bg-surface-2 p-4 text-[13px] leading-relaxed text-muted">

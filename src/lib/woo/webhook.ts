@@ -14,6 +14,12 @@ export function verifySignature(rawBody: string, signature: string | null, secre
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
+async function mark(storeId: string, kind: "ping" | "rejected", error?: string) {
+  const id = `${storeId}:${kind}-last`;
+  await db.insert(webhookEvent).values({ id, storeId, topic: kind, status: kind, error: error ?? null })
+    .onConflictDoUpdate({ target: webhookEvent.id, set: { receivedAt: new Date(), error: error ?? null } });
+}
+
 export type WebhookResult = { status: number; body: string };
 
 /** Verwerkt één WooCommerce-webhook. Geen geheimen of klantgegevens in logs. */
@@ -22,9 +28,10 @@ export async function handleWooWebhook(storeId: string, rawBody: string, h: Head
   if (!conn?.webhookSecretEnc) return { status: 404, body: "onbekend" };
 
   // WooCommerce stuurt bij het aanmaken een 'ping' (webhook_id=…) om het adres te controleren.
-  if (!h.get("x-wc-webhook-topic") && /^webhook_id=\d+$/.test(rawBody.trim())) return { status: 200, body: "ok" };
+  if (!h.get("x-wc-webhook-topic") && /^webhook_id=\d+$/.test(rawBody.trim())) { await mark(storeId, "ping"); return { status: 200, body: "ok" }; }
 
   if (!verifySignature(rawBody, h.get("x-wc-webhook-signature"), decrypt(conn.webhookSecretEnc))) {
+    await mark(storeId, "rejected", "De handtekening klopt niet. Controleer of het geheim in WooCommerce hetzelfde is.");
     return { status: 401, body: "ongeldige handtekening" };
   }
 

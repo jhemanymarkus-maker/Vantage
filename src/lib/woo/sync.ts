@@ -16,6 +16,7 @@ export type WooProduct = {
 export type WooOrder = {
   id: number; number: string; status: string; currency: string; total: string; payment_method?: string;
   date_created_gmt: string;
+  billing?: { first_name?: string; last_name?: string; email?: string; country?: string };
   line_items: { id: number; product_id: number; variation_id: number; name: string; sku?: string; quantity: number; total: string }[];
 };
 
@@ -97,10 +98,14 @@ export async function upsertOrders(storeId: string, orders: WooOrder[]) {
     const chunk = orders.slice(i, i + 50);
     await db.insert(order).values(chunk.map((o) => ({
       id: `${storeId}:${o.id}`, storeId, wooId: o.id, number: String(o.number), status: o.status, currency: o.currency, total: o.total || "0",
-      paymentMethod: o.payment_method ?? null, wooCreatedAt: date(o.date_created_gmt)!, syncedAt: new Date(),
+      paymentMethod: o.payment_method ?? null,
+      customerName: [o.billing?.first_name, o.billing?.last_name].filter(Boolean).join(" ") || null,
+      customerEmail: o.billing?.email || null, country: o.billing?.country || null,
+      wooCreatedAt: date(o.date_created_gmt)!, syncedAt: new Date(),
     }))).onConflictDoUpdate({
       target: [order.storeId, order.wooId],
-      set: { status: sql`excluded.status`, total: sql`excluded.total`, paymentMethod: sql`excluded.payment_method`, syncedAt: sql`excluded.synced_at` },
+      set: { status: sql`excluded.status`, total: sql`excluded.total`, paymentMethod: sql`excluded.payment_method`,
+        customerName: sql`excluded.customer_name`, customerEmail: sql`excluded.customer_email`, country: sql`excluded.country`, syncedAt: sql`excluded.synced_at` },
     });
     for (const o of chunk) await db.delete(orderItem).where(and(eq(orderItem.storeId, storeId), eq(orderItem.orderWooId, o.id)));
     const items = chunk.flatMap((o) => (o.line_items ?? []).map((li) => ({
