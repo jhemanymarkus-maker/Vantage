@@ -55,3 +55,10 @@ body {
   to { opacity: 1; transform: none; }
 }
 .animate-in { animation: fade-up 0.4s var(--ease-out-quart) both; }
+
+/* Veeg-omhoog hint op het mobiele startscherm */
+@keyframes swipe-hint {
+  0%, 100% { transform: translateY(6px); opacity: 0.5; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+.swipe-chevrons { animation: swipe-hint 1.8s var(--ease-out-quart) infinite; }
