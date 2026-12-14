@@ -42,7 +42,7 @@ try {
   t("onbekend onderwerp wordt genegeerd met 200", (await (await send("coupon.created", JSON.stringify({ id: 9 }))).text()) === "genegeerd");
   t("onbekende winkel geeft 404", (await fetch(url.replace(sid, randomUUID()), { method: "POST", body: ord })).status === 404);
   const ev = await db.select().from(webhookEvent).where(eq(webhookEvent.storeId, sid));
-  t("elke levering vastgelegd (5)", ev.length === 5, String(ev.length));
+  t("elke levering vastgelegd (5) plus testbericht en geweigerd (7)", ev.length === 7, String(ev.length));
 } finally {
   await db.delete(user).where(eq(user.id, uid));
 }
