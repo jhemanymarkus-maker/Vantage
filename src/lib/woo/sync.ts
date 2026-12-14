@@ -15,6 +15,7 @@ export type WooProduct = {
 };
 export type WooOrder = {
   id: number; number: string; status: string; currency: string; total: string; payment_method?: string;
+  total_tax?: string; shipping_total?: string; refunds?: { total: string }[];
   date_created_gmt: string;
   billing?: { first_name?: string; last_name?: string; email?: string; country?: string };
   line_items: { id: number; product_id: number; variation_id: number; name: string; sku?: string; quantity: number; total: string }[];
@@ -98,6 +99,8 @@ export async function upsertOrders(storeId: string, orders: WooOrder[]) {
     const chunk = orders.slice(i, i + 50);
     await db.insert(order).values(chunk.map((o) => ({
       id: `${storeId}:${o.id}`, storeId, wooId: o.id, number: String(o.number), status: o.status, currency: o.currency, total: o.total || "0",
+      totalTax: money(o.total_tax), shippingTotal: money(o.shipping_total),
+      refundTotal: Math.abs((o.refunds ?? []).reduce((a, r) => a + Number(r.total || 0), 0)).toFixed(2),
       paymentMethod: o.payment_method ?? null,
       customerName: [o.billing?.first_name, o.billing?.last_name].filter(Boolean).join(" ") || null,
       customerEmail: o.billing?.email || null, country: o.billing?.country || null,
@@ -105,6 +108,7 @@ export async function upsertOrders(storeId: string, orders: WooOrder[]) {
     }))).onConflictDoUpdate({
       target: [order.storeId, order.wooId],
       set: { status: sql`excluded.status`, total: sql`excluded.total`, paymentMethod: sql`excluded.payment_method`,
+        totalTax: sql`excluded.total_tax`, shippingTotal: sql`excluded.shipping_total`, refundTotal: sql`excluded.refund_total`,
         customerName: sql`excluded.customer_name`, customerEmail: sql`excluded.customer_email`, country: sql`excluded.country`, syncedAt: sql`excluded.synced_at` },
     });
     for (const o of chunk) await db.delete(orderItem).where(and(eq(orderItem.storeId, storeId), eq(orderItem.orderWooId, o.id)));

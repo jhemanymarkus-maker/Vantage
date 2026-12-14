@@ -61,6 +61,8 @@ export const store = pgTable("store", {
   email: text("email").notNull(),
   currency: text("currency").notNull().default("EUR"),
   country: text("country").notNull().default("NL"),
+  paymentFeePct: numeric("payment_fee_pct", { precision: 6, scale: 3 }), // bv. 1.500 = 1,5%
+  paymentFeeFixed: numeric("payment_fee_fixed", { precision: 8, scale: 2 }), // bv. 0.25 per bestelling
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
@@ -109,6 +111,9 @@ export const order = pgTable("order", {
   status: text("status").notNull(), // WooCommerce-status; fulfillment-status komt apart (CLAUDE.md §2)
   currency: text("currency").notNull(),
   total: numeric("total", { precision: 12, scale: 2 }).notNull(),
+  totalTax: numeric("total_tax", { precision: 12, scale: 2 }),
+  shippingTotal: numeric("shipping_total", { precision: 12, scale: 2 }),
+  refundTotal: numeric("refund_total", { precision: 12, scale: 2 }).notNull().default("0"),
   paymentMethod: text("payment_method"),
   customerName: text("customer_name"),
   customerEmail: text("customer_email"),
@@ -150,3 +155,15 @@ export const webhookEvent = pgTable("webhook_event", {
   error: text("error"),
   receivedAt: timestamp("received_at").notNull().defaultNow(),
 }, (t) => [index("webhook_event_store_idx").on(t.storeId, t.receivedAt)]);
+
+// Kosten per product, met geschiedenis. Een bestelling gebruikt de kosten die golden op de besteldatum;
+// de eerste invoer geldt ook voor eerdere bestellingen (valid_from = 1970).
+export const productCost = pgTable("product_cost", {
+  id: text("id").primaryKey(),
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  productWooId: integer("product_woo_id").notNull(),
+  purchaseCost: numeric("purchase_cost", { precision: 12, scale: 2 }).notNull(),
+  shippingCost: numeric("shipping_cost", { precision: 12, scale: 2 }).notNull().default("0"),
+  validFrom: timestamp("valid_from").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (t) => [index("product_cost_lookup_idx").on(t.storeId, t.productWooId, t.validFrom)]);

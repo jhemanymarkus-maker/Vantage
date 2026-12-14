@@ -33,20 +33,25 @@ function safeTz(tz: string) {
  * Alle cijfers in de tijdzone van de gebruiker. Bron: gesynchroniseerde WooCommerce-bestellingen.
  * "Verkocht" = in behandeling, afgerond of in de wacht (zelfde regel als dashboard en Products).
  */
-export async function getAnalytics(storeId: string, timeZone: string, rangeKey: string): Promise<Analytics> {
+/** Periodegrenzen als lokale tijd: [cs, ce) en de even lange periode ervoor [ps, pe). */
+export function rangeSql(timeZone: string, rangeKey: string) {
   const tz = safeTz(timeZone);
   const r = RANGES.find((x) => x.key === rangeKey) ?? RANGES[1];
   const monthly = "months" in r;
-  const bucket = monthly ? "month" : "day";
-  // Grenzen als lokale tijd: [curStart, curEnd) en de even lange periode ervoor.
   const bounds = monthly
     ? sql`select date_trunc('month', n) - interval '11 months' as cs, date_trunc('month', n) + interval '1 month' as ce,
                  date_trunc('month', n) - interval '23 months' as ps, date_trunc('month', n) - interval '11 months' as pe
           from (select now() at time zone ${tz} as n) x`
-    : sql`select date_trunc('day', n) - make_interval(days => ${r.days - 1}) as cs, date_trunc('day', n) + interval '1 day' as ce,
-                 date_trunc('day', n) - make_interval(days => ${2 * r.days - 1}) as ps, date_trunc('day', n) - make_interval(days => ${r.days - 1}) as pe
+    : sql`select date_trunc('day', n) - make_interval(days => ${"days" in r ? r.days - 1 : 0}) as cs, date_trunc('day', n) + interval '1 day' as ce,
+                 date_trunc('day', n) - make_interval(days => ${"days" in r ? 2 * r.days - 1 : 0}) as ps, date_trunc('day', n) - make_interval(days => ${"days" in r ? r.days - 1 : 0}) as pe
           from (select now() at time zone ${tz} as n) x`;
   const local = sql`((o.woo_created_at at time zone 'UTC') at time zone ${tz})`;
+  return { r, monthly, bounds, local };
+}
+
+export async function getAnalytics(storeId: string, timeZone: string, rangeKey: string): Promise<Analytics> {
+  const { r, monthly, bounds, local } = rangeSql(timeZone, rangeKey);
+  const bucket = monthly ? "month" : "day";
   const qty = sql`coalesce((select sum(i.quantity) from order_item i where i.store_id = o.store_id and i.order_woo_id = o.woo_id), 0)`;
 
   const totals = (await db.execute(sql`

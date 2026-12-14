@@ -41,7 +41,7 @@ export function DashboardOverview({ data, connected }: { data: DashboardData | n
         <StatCard index={4} label="Netto omzet" value={null} period={periodText} href="/analytics" unavailableReason="Niet berekend: btw en terugbetalingen worden nog niet opgehaald" />
         <StatCard index={5} label="Actie vereist" value={live ? num(data!.needsAction) : null} period="Wacht op betaling, in de wacht of mislukt" href="/orders?filter=actie" unavailableReason={reason} />
         <StatCard index={6} label="Lopende bestellingen" value={live ? num(data!.inProgress) : null} period="In behandeling" href="/orders?filter=lopend" unavailableReason={reason} />
-        <StatCard index={7} label="Netto winst" value={null} period={periodText} href="/financials" unavailableReason="Niet berekend: kosteninformatie ontbreekt" />
+        <StatCard index={7} label="Netto winst" value={null} period={periodText} href="/financials" unavailableReason="Bekijk de berekening bij Financials" />
       </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4">
