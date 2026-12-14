@@ -22,6 +22,13 @@
       "when": 1797284589665,
       "tag": "0002_aromatic_legion",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797285201063,
+      "tag": "0003_warm_supreme_intelligence",
+      "breakpoints": true
     }
   ]
 }

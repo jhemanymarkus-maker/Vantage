@@ -72,6 +72,7 @@ export const wooConnection = pgTable("woo_connection", {
   consumerKeyEnc: text("consumer_key_enc").notNull(),
   consumerSecretEnc: text("consumer_secret_enc").notNull(),
   keyHint: text("key_hint").notNull(), // laatste 4 tekens, om te herkennen welke sleutel het is
+  webhookSecretEnc: text("webhook_secret_enc"), // geheim waarmee WooCommerce webhooks ondertekent
   status: text("status").notNull().default("untested"), // connected | error | untested
   access: text("access").notNull().default("{}"), // JSON: welke gegevens leesbaar zijn
   lastTestedAt: timestamp("last_tested_at"),
@@ -135,3 +136,14 @@ export const syncRun = pgTable("sync_run", {
   orders: integer("orders"),
   error: text("error"),
 });
+
+// Fase 5b: webhooks. Elke levering wordt één keer verwerkt (uniek delivery-id per store).
+export const webhookEvent = pgTable("webhook_event", {
+  id: text("id").primaryKey(), // `${storeId}:${deliveryId}`
+  storeId: text("store_id").notNull().references(() => store.id, { onDelete: "cascade" }),
+  topic: text("topic").notNull(),
+  resourceId: integer("resource_id"),
+  status: text("status").notNull(), // processed | ignored | failed
+  error: text("error"),
+  receivedAt: timestamp("received_at").notNull().defaultNow(),
+}, (t) => [index("webhook_event_store_idx").on(t.storeId, t.receivedAt)]);

@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { WooCard } from "@/components/store/woo-card";
 import { StoreForm } from "@/components/store/store-form";
 import { requireSession } from "@/lib/auth/session";
-import { getLastSync, getStoreForUser, getWooForStore } from "@/lib/store/queries";
+import { getLastSync, getStoreForUser, getWebhookStats, getWooForStore, webhookUrl } from "@/lib/store/queries";
+import { WebhookCard } from "@/components/store/webhook-card";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -14,6 +15,7 @@ export default async function SettingsPage() {
   const store = (await getStoreForUser(user.id))!;
   const woo = await getWooForStore(store.id);
   const { lastSuccess } = await getLastSync(store.id);
+  const wh = woo ? await getWebhookStats(store.id) : null;
   return (
     <>
       <PageHeader title="Settings" description="Profiel, webshopgegevens en koppelingen." />
@@ -25,6 +27,7 @@ export default async function SettingsPage() {
           lastSync={lastSuccess?.finishedAt?.toISOString() ?? null}
           conn={woo ? { status: woo.status, keyHint: woo.keyHint, access: JSON.parse(woo.access), lastTestedAt: woo.lastTestedAt?.toISOString() ?? null, lastError: woo.lastError } : null}
         />
+        {woo && <WebhookCard url={webhookUrl(store.id)} hasSecret={!!woo.webhookSecretEnc} stats={wh} />}
         <Card title="Andere koppelingen" subtitle="Buiten de huidige scope">
           <ul className="space-y-3 text-[13px]">
             {["WordPress", "Tracking / vervoerder", "E-mailprovider", "AliExpress"].map((n) => (

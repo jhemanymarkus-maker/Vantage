@@ -5,9 +5,9 @@ import { RecentActivity } from "@/components/dashboard/recent-activity";
 import { AutomationOverview } from "@/components/dashboard/automation-overview";
 import { ConnectionNotice } from "@/components/ui/connection-notice";
 import { getWooCommerceConnection } from "@/lib/connections";
-import { AUTOMATIONS } from "@/lib/automations";
+import { getAutomations } from "@/lib/automations";
 import { requireSession } from "@/lib/auth/session";
-import { getStoreForUser } from "@/lib/store/queries";
+import { getStoreForUser, getWooForStore } from "@/lib/store/queries";
 import { getDashboardData } from "@/lib/dashboard";
 
 export default async function DashboardPage() {
@@ -17,6 +17,8 @@ export default async function DashboardPage() {
   const woo = await getWooCommerceConnection();
   const connected = woo.state === "connected";
   const data = connected ? await getDashboardData(store.id, user.timezone) : null;
+  const w = await getWooForStore(store.id);
+  const automations = await getAutomations(store.id, !!w, !!w?.webhookSecretEnc);
 
   return (
     <>
@@ -25,7 +27,7 @@ export default async function DashboardPage() {
       <DashboardOverview data={data} connected={connected} />
       <div className="mt-6 grid grid-cols-1 gap-3 lg:mt-4 lg:grid-cols-5 lg:gap-4">
         <div className="lg:col-span-3"><RecentActivity items={data?.recent ?? []} timeZone={user.timezone} /></div>
-        <div className="lg:col-span-2"><AutomationOverview items={AUTOMATIONS} /></div>
+        <div className="lg:col-span-2"><AutomationOverview items={automations} /></div>
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 import "server-only";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, sql as dsql } from "drizzle-orm";
 import { db } from "@/db";
-import { store, wooConnection } from "@/db/schema";
+import { store, syncRun, wooConnection } from "@/db/schema";
 
 export async function getStoreForUser(userId: string) {
   const [row] = await db.select().from(store).where(eq(store.userId, userId)).limit(1);
@@ -12,9 +12,6 @@ export async function getWooForStore(storeId: string) {
   const [row] = await db.select().from(wooConnection).where(eq(wooConnection.storeId, storeId)).limit(1);
   return row ?? null;
 }
-
-import { desc, sql as dsql } from "drizzle-orm";
-import { syncRun } from "@/db/schema";
 
 export async function getLastSync(storeId: string) {
   const [ok] = await db.select().from(syncRun).where(and(eq(syncRun.storeId, storeId), eq(syncRun.status, "success"))).orderBy(desc(syncRun.finishedAt)).limit(1);
@@ -47,4 +44,21 @@ export async function getProductsWithSales(storeId: string, q?: string) {
     wooId: number; name: string; sku: string; status: string; type: string; price: string | null; imageUrl: string | null;
     stockStatus: string | null; variationCount: number; sold: number; revenue: number; lastSold: string | null;
   }[];
+}
+
+export function webhookUrl(storeId: string) {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.BETTER_AUTH_URL ?? "";
+  return `${host}/api/webhooks/woocommerce/${storeId}`;
+}
+
+export async function getWebhookStats(storeId: string) {
+  const rows = (await db.execute(dsql`
+    select count(*) filter (where status = 'processed')::int as processed,
+           count(*) filter (where status = 'failed')::int as failed,
+           max(received_at) filter (where status = 'processed') as "lastOk",
+           (select error from webhook_event where store_id = ${storeId} and status = 'failed' order by received_at desc limit 1) as "lastError",
+           (select max(received_at) from webhook_event where store_id = ${storeId} and status = 'failed') as "lastFail"
+    from webhook_event where store_id = ${storeId}
+  `)).rows[0] as { processed: number; failed: number; lastOk: string | null; lastError: string | null; lastFail: string | null };
+  return rows;
 }

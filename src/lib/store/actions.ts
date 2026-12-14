@@ -113,3 +113,16 @@ export async function syncNow(): Promise<FormState> {
     ? { ok: true, message: `Gelukt: ${r.products} producten en ${r.orders} bestellingen opgehaald.` }
     : { ok: false, message: `Synchroniseren mislukt: ${r.error}` };
 }
+
+/** Maakt een nieuw webhook-geheim. Wordt één keer getoond; daarna alleen versleuteld bewaard. */
+export async function createWebhookSecret(): Promise<FormState & { secret?: string }> {
+  const uid = await userId();
+  const s = await getStoreForUser(uid);
+  const w = s && (await getWooForStore(s.id));
+  if (!s || !w) return { ok: false, message: "Koppel eerst WooCommerce." };
+  const { randomBytes } = await import("node:crypto");
+  const secret = randomBytes(24).toString("base64url");
+  await db.update(wooConnection).set({ webhookSecretEnc: encrypt(secret), updatedAt: new Date() }).where(eq(wooConnection.id, w.id));
+  revalidatePath("/", "layout");
+  return { ok: true, secret };
+}
